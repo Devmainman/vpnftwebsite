@@ -36,6 +36,17 @@ export default function FeaturedHero() {
 
   return (
     <section className="fh container">
+      <div className="fh-intro">
+        <div>
+          <h1 className="fh-h1">Collect the <span className="hl">unreal.</span></h1>
+          <p className="fh-sub">Discover, buy and mint one-of-a-kind digital art across every major chain — with 0% marketplace fees.</p>
+        </div>
+        <div className="fh-intro-ctas">
+          <Link to="/explore" className="btn btn-lemon btn-lg">Explore NFTs <Arrow /></Link>
+          <Link to="/create" className="btn btn-ghost btn-lg">Create</Link>
+        </div>
+      </div>
+
       <div className="fh-chains" role="tablist" aria-label="Filter by chain">
         {CHAINS.map((c) => (
           <button key={c} role="tab" aria-selected={chain === c} className={chain === c ? 'on' : ''} onClick={() => setChain(c)}>
@@ -50,10 +61,11 @@ export default function FeaturedHero() {
           <div className="fh-shade" />
 
           <div className="fh-showcase" key={`s${slide.id}`} aria-hidden="true">
-            {[2, 3, 4].map((k, i) => <div key={k} className={`fh-tile t${i}`}><NFTArt seed={slide.seed + k * 7} /></div>)}
+            {[2, 3, 4].map((k, i) => <div key={k} className={`fh-tile t${i}`}><NFTArt seed={slide.seed + k * 7} kind={slide.art} /></div>)}
           </div>
 
-          <h2 className="fh-title" key={`t${slide.id}`}>{slide.name}</h2>
+          {/* --w = longest word, so the title always fits its column instead of running into the art */}
+          <h2 className="fh-title" key={`t${slide.id}`} style={{ '--w': Math.max(...slide.name.split(' ').map((w) => w.length)) }}>{slide.name}</h2>
 
           <div className="fh-foot">
             <div className="fh-meta">
@@ -63,7 +75,7 @@ export default function FeaturedHero() {
             <div className="fh-thumbs">
               {thumbs.map((s, i) => (
                 <Link key={s} to={`/collection/${slide.id}`} className={`fh-thumb ${i === 0 ? 'on' : ''}`} aria-label={`${slide.name} item ${i + 1}`}>
-                  <NFTArt seed={s} />
+                  <NFTArt seed={s} kind={slide.art} />
                 </Link>
               ))}
             </div>
@@ -104,9 +116,6 @@ export default function FeaturedHero() {
         <button className="fh-arrow r" aria-label="Scroll right" onClick={() => scrollRail(1)}><Chevron /></button>
       </div>
 
-      <div className="fh-cta">
-        <Link to="/explore" className="link-arrow">Explore all collections <Arrow /></Link>
-      </div>
     </section>
   )
 }

@@ -9,8 +9,8 @@ export default function Footer() {
   const { toast } = useApp()
   const [email, setEmail] = useState('')
   const cols = [
-    ['Marketplace', [['Explore', '/explore'], ['Drops', '/mint'], ['Collections', '/collection/neon-monks'], ['Generative', '/explore?cat=Generative']]],
-    ['Creators', [['Start minting', '/mint'], ['Creator fund', '/'], ['Royalties', '/'], ['Brand kit', '/']]],
+    ['Marketplace', [['Explore', '/explore'], ['Drops', '/mint'], ['Rankings', '/rankings'], ['Generative', '/explore?cat=Generative']]],
+    ['Creators', [['Create an NFT', '/create'], ['Top creator', '/creator/1'], ['Live drops', '/mint'], ['My profile', '/profile']]],
     ['Company', [['About', '/'], ['Careers', '/'], ['Help center', '/'], ['Terms', '/']]],
   ]
   return (

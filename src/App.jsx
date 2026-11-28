@@ -10,6 +10,9 @@ import Explore from './pages/Explore'
 import Item from './pages/Item'
 import Collection from './pages/Collection'
 import Mint from './pages/Mint'
+import Rankings from './pages/Rankings'
+import Profile from './pages/Profile'
+import Create from './pages/Create'
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -29,17 +32,22 @@ function NotFound() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <AppProvider>
       <ScrollTop />
       <Navbar />
-      <main>
+      <main key={pathname} className="page">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/item/:id" element={<Item />} />
           <Route path="/collection/:id" element={<Collection />} />
           <Route path="/mint" element={<Mint />} />
+          <Route path="/rankings" element={<Rankings />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/creator/:id" element={<Profile />} />
+          <Route path="/create" element={<Create />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

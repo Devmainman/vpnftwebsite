@@ -1,39 +1,42 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../context'
-import { collectionById } from '../data'
+import { collectionOf } from '../data'
 import { fmt } from '../lib/util'
-import NFTArt from './NFTArt'
+import { ItemArt } from './NFTArt'
 import Countdown from './Countdown'
-import { Heart, Verified, Eth, Clock } from './Icons'
+import { Heart, Verified, Eth, Clock, Check } from './Icons'
 
 export default function NFTCard({ nft }) {
-  const { likes, toggleLike, openCheckout } = useApp()
-  const c = collectionById[nft.collectionId]
+  const { likes, toggleLike, openCheckout, ownsItem } = useApp()
+  const c = collectionOf(nft)
   const liked = likes.has(nft.id)
-  const isAuction = nft.status === 'auction'
+  const mine = ownsItem(nft.id)
+  const isAuction = !mine && nft.status === 'auction'
 
   return (
     <article className="card">
       <div className="card-media">
-        <Link to={`/item/${nft.id}`} aria-label={nft.name}><NFTArt seed={nft.seed} label={nft.name} /></Link>
+        <Link to={`/item/${nft.id}`} aria-label={nft.name}><ItemArt nft={nft} /></Link>
         {isAuction && <span className="chip chip-dark card-timer"><Clock width="13" height="13" /><Countdown to={nft.endsAt} /></span>}
-        {nft.status === 'new' && <span className="chip chip-lemon card-timer">New</span>}
-        <button className={`like ${liked ? 'on' : ''}`} aria-pressed={liked} aria-label="Like"
-          onClick={() => toggleLike(nft.id)}>
-          <Heart width="14" height="14" /> {nft.likes + (liked ? 1 : 0)}
+        {!mine && nft.status === 'new' && <span className="chip chip-lemon card-timer">New</span>}
+        {mine && <span className="chip chip-lemon card-timer"><Check width="13" height="13" /> Owned</span>}
+        <button className={`like ${liked ? 'on' : ''}`} aria-pressed={liked} aria-label="Like" onClick={() => toggleLike(nft.id)}>
+          <Heart width="14" height="14" /> {(nft.likes || 0) + (liked ? 1 : 0)}
         </button>
       </div>
       <div className="card-body">
-        <Link to={`/collection/${c.id}`} className="card-coll">{c.name}{c.verified && <Verified />}</Link>
+        {c.id
+          ? <Link to={`/collection/${c.id}`} className="card-coll">{c.name}{c.verified && <Verified />}</Link>
+          : <span className="card-coll">{c.name}</span>}
         <Link to={`/item/${nft.id}`} className="card-title">{nft.name}</Link>
         <div className="card-foot">
           <div>
-            <span className="label">{isAuction ? 'Current bid' : 'Price'}</span>
+            <span className="label">{mine ? 'Paid' : isAuction ? 'Current bid' : 'Price'}</span>
             <strong className="mono price"><Eth /> {fmt(nft.price, 3)}</strong>
           </div>
-          <button className="btn btn-sm btn-lemon card-cta" onClick={() => openCheckout(nft)}>
-            {isAuction ? 'Place bid' : 'Buy now'}
-          </button>
+          {mine
+            ? <Link to={`/item/${nft.id}`} className="btn btn-sm btn-ghost card-cta">View</Link>
+            : <button className="btn btn-sm btn-lemon card-cta" onClick={() => openCheckout(nft)}>{isAuction ? 'Place bid' : 'Buy now'}</button>}
         </div>
       </div>
     </article>

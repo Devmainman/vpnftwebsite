@@ -86,7 +86,7 @@ export default function Navbar() {
   }, [])
   useEffect(() => { setDrawer(false); setMenu(false) }, [pathname])
 
-  const links = [['/explore', 'Explore'], ['/mint', 'Drops'], ['/collection/acid-bloom', 'Collections']]
+  const links = [['/explore', 'Explore'], ['/rankings', 'Rankings'], ['/mint', 'Drops'], ['/create', 'Create']]
 
   return (
     <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
@@ -107,8 +107,14 @@ export default function Navbar() {
               </button>
               {menu && (
                 <div className="acct-pop">
-                  <div className="muted small">Connected with {wallet.provider}</div>
-                  <div className="mono">{shortAddr(wallet.address)}</div>
+                  <div className="acct-pop-head">
+                    <span className="muted small">Connected with {wallet.provider}</span>
+                    <span className="mono">{shortAddr(wallet.address)}</span>
+                    <strong className="mono">{fmt(wallet.balance, 4)} ETH</strong>
+                  </div>
+                  <Link to="/profile" className="acct-link">My profile</Link>
+                  <Link to="/create" className="acct-link">Create an NFT</Link>
+                  <Link to="/rankings" className="acct-link">Rankings</Link>
                   <button className="btn btn-ghost btn-sm" onClick={() => { setMenu(false); disconnect() }}>Disconnect</button>
                 </div>
               )}

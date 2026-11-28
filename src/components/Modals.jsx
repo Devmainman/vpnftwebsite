@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useApp } from '../context'
-import { collectionById } from '../data'
+import { Link } from 'react-router-dom'
+import { collectionOf } from '../data'
 import { fmt } from '../lib/util'
-import NFTArt from './NFTArt'
+import { ItemArt } from './NFTArt'
 import { Close, Check } from './Icons'
 
 export function Modal({ open, onClose, children, title }) {
@@ -60,7 +61,7 @@ export function WalletModal() {
 }
 
 export function CheckoutModal() {
-  const { checkout, setCheckout, wallet, spend, toast } = useApp()
+  const { checkout, setCheckout, wallet, spend, toast, addOwned, log } = useApp()
   const [stage, setStage] = useState('review') // review | pending | done
   const [bid, setBid] = useState('')
   const nft = checkout
@@ -70,7 +71,7 @@ export function CheckoutModal() {
   useEffect(() => { if (nft) { setStage('review'); setBid(String(minBid)) } }, [nft, minBid])
 
   if (!nft) return null
-  const c = collectionById[nft.collectionId]
+  const c = collectionOf(nft)
   const amount = isAuction ? Number(bid) : nft.price
   const fee = 0
   const total = +(amount + fee).toFixed(4)
@@ -82,7 +83,8 @@ export function CheckoutModal() {
     setStage('pending')
     setTimeout(() => {
       setStage('done')
-      if (!isAuction) spend(total)
+      if (isAuction) log('Bid', nft, total)
+      else { spend(total); addOwned({ ...nft, price: total }, 'Bought', total) }
       toast(isAuction ? 'Bid placed' : 'Purchase complete', `${nft.name} · ${fmt(total, 3)} ETH`)
     }, 1600)
   }
@@ -90,7 +92,7 @@ export function CheckoutModal() {
   return (
     <Modal open={!!nft} onClose={() => setCheckout(null)} title={isAuction ? 'Place a bid' : 'Complete checkout'}>
       <div className="co-item">
-        <NFTArt seed={nft.seed} className="co-thumb" />
+        <ItemArt nft={nft} className="co-thumb" />
         <div>
           <div className="muted small">{c.name}</div>
           <strong>{nft.name}</strong>
@@ -103,7 +105,10 @@ export function CheckoutModal() {
           <span className="co-check"><Check width="28" height="28" /></span>
           <h4>{isAuction ? 'You’re the top bidder' : 'It’s yours'}</h4>
           <p className="muted small">{isAuction ? 'We’ll notify you if someone outbids you.' : 'The item will appear in your wallet within a few blocks.'}</p>
-          <button className="btn btn-lemon btn-block" onClick={() => setCheckout(null)}>Done</button>
+          <div className="co-done-actions">
+            <Link to="/profile" className="btn btn-ghost" onClick={() => setCheckout(null)}>View in profile</Link>
+            <button className="btn btn-lemon" onClick={() => setCheckout(null)}>Done</button>
+          </div>
         </div>
       ) : (
         <>

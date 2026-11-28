@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useApp } from '../context'
-import { nftById, nfts, collectionById, creatorById, creators } from '../data'
+import { nftById, nfts, collectionOf, creatorById, creators } from '../data'
 import { fmt, mulberry, shortAddr } from '../lib/util'
-import NFTArt from '../components/NFTArt'
+import NFTArt, { ItemArt } from '../components/NFTArt'
 import NFTCard from '../components/NFTCard'
 import Countdown from '../components/Countdown'
-import { Heart, Share, Verified, Eth, Bolt, Arrow } from '../components/Icons'
+import { Heart, Share, Verified, Eth, Bolt, Arrow, Check } from '../components/Icons'
 
 function PriceChart({ data }) {
   const w = 600, h = 160, pad = 10
@@ -32,8 +32,8 @@ function PriceChart({ data }) {
 
 export default function Item() {
   const { id } = useParams()
-  const nft = nftById[id]
-  const { likes, toggleLike, openCheckout, toast } = useApp()
+  const { likes, toggleLike, openCheckout, toast, owned, ownsItem, wallet } = useApp()
+  const nft = owned.find((o) => o.id === id) || nftById[id]
   const [tab, setTab] = useState('traits')
 
   const activity = useMemo(() => {
@@ -52,12 +52,14 @@ export default function Item() {
     return <div className="container notfound"><h1 className="display">Item not found</h1><Link to="/explore" className="btn btn-lemon">Back to explore</Link></div>
   }
 
-  const c = collectionById[nft.collectionId]
-  const creator = creatorById[nft.creatorId]
-  const owner = creatorById[nft.ownerId]
+  const c = collectionOf(nft)
+  const mine = ownsItem(nft.id)
+  const me = { name: 'You', seed: wallet ? parseInt(wallet.address.slice(2, 9), 16) : 1, kind: 'pfp', verified: false }
+  const creator = nft.createdByMe ? me : creatorById[nft.creatorId]
+  const owner = mine ? me : creatorById[nft.ownerId]
   const liked = likes.has(nft.id)
-  const isAuction = nft.status === 'auction'
-  const more = nfts.filter((n) => n.collectionId === c.id && n.id !== nft.id).slice(0, 4)
+  const isAuction = !mine && nft.status === 'auction'
+  const more = c.id ? nfts.filter((n) => n.collectionId === c.id && n.id !== nft.id).slice(0, 4) : []
   const change = ((nft.price - nft.lastSale) / nft.lastSale) * 100
 
   const share = async () => {
@@ -69,24 +71,24 @@ export default function Item() {
     <div className="container">
       <div className="item">
         <div className="item-media">
-          <div className="item-art"><NFTArt seed={nft.seed} label={nft.name} /></div>
+          <div className="item-art"><ItemArt nft={nft} /></div>
           <div className="item-tools">
             <button className={`btn btn-ghost btn-sm ${liked ? 'lemon' : ''}`} onClick={() => toggleLike(nft.id)}>
-              <Heart width="15" height="15" style={liked ? { fill: 'currentColor' } : undefined} /> {nft.likes + (liked ? 1 : 0)}
+              <Heart width="15" height="15" style={liked ? { fill: 'currentColor' } : undefined} /> {(nft.likes || 0) + (liked ? 1 : 0)}
             </button>
             <button className="btn btn-ghost btn-sm" onClick={share}><Share width="15" height="15" /> Share</button>
           </div>
         </div>
 
         <div>
-          <nav className="crumbs"><Link to="/explore">Explore</Link>/<Link to={`/collection/${c.id}`}>{c.name}</Link></nav>
-          <Link to={`/collection/${c.id}`} className="card-coll" style={{ fontSize: 15 }}>{c.name} {c.verified && <Verified />}</Link>
+          <nav className="crumbs"><Link to="/explore">Explore</Link>/{c.id ? <Link to={`/collection/${c.id}`}>{c.name}</Link> : <span>{c.name}</span>}</nav>
+          {c.id ? <Link to={`/collection/${c.id}`} className="card-coll" style={{ fontSize: 15 }}>{c.name} {c.verified && <Verified />}</Link> : <span className="card-coll" style={{ fontSize: 15 }}>{c.name}</span>}
           <h1 className="display">{nft.name}</h1>
 
           <div className="people">
             {[['Creator', creator], ['Owner', owner]].map(([role, p]) => (
               <div key={role} className="person">
-                <NFTArt seed={p.seed} />
+                <NFTArt seed={p.seed} kind={p.kind} />
                 <div><span className="label">{role}</span><strong>{p.name} {p.verified && <Verified />}</strong></div>
               </div>
             ))}
@@ -95,17 +97,29 @@ export default function Item() {
           <div className="buybox">
             <div className="buybox-top">
               <div>
-                <span className="label">{isAuction ? 'Current bid' : 'Price'}</span>
+                <span className="label">{mine ? 'You paid' : isAuction ? 'Current bid' : 'Price'}</span>
                 <div className="big mono"><Eth />{fmt(nft.price, 3)}</div>
                 <span className={`small mono ${change >= 0 ? 'up' : 'down'}`}>{change >= 0 ? '▲' : '▼'} {Math.abs(change).toFixed(1)}% vs last sale ({fmt(nft.lastSale, 3)} ETH)</span>
               </div>
               {isAuction && <div><span className="label" style={{ marginBottom: 8 }}>Auction ends in</span><Countdown to={nft.endsAt} variant="blocks" /></div>}
             </div>
-            <div className="buybox-actions">
-              <button className="btn btn-lemon btn-lg" onClick={() => openCheckout(nft)}><Bolt /> {isAuction ? 'Place bid' : 'Buy now'}</button>
-              <button className="btn btn-ghost btn-lg" onClick={() => openCheckout({ ...nft, status: 'auction', price: +(nft.price * 0.9).toFixed(3) })}>Make offer</button>
-            </div>
-            <span className="tiny muted">0% marketplace fee · 5% creator royalty included · {nft.bids} bids so far</span>
+            {mine ? (
+              <>
+                <div className="owned-note"><Check width="16" height="16" /> You own this piece</div>
+                <div className="buybox-actions">
+                  <button className="btn btn-lemon btn-lg" onClick={() => toast('Listed for sale', `${nft.name} · ${fmt(nft.price * 1.2, 3)} ETH`)}>List for sale</button>
+                  <button className="btn btn-ghost btn-lg" onClick={() => toast('Transfer started', 'Confirm in your wallet to send it.', 'info')}>Transfer</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="buybox-actions">
+                  <button className="btn btn-lemon btn-lg" onClick={() => openCheckout(nft)}><Bolt /> {isAuction ? 'Place bid' : 'Buy now'}</button>
+                  <button className="btn btn-ghost btn-lg" onClick={() => openCheckout({ ...nft, status: 'auction', price: +(nft.price * 0.9).toFixed(3) })}>Make offer</button>
+                </div>
+                <span className="tiny muted">0% marketplace fee · 5% creator royalty included · {nft.bids || 0} bids so far</span>
+              </>
+            )}
           </div>
 
           <div className="tabs" role="tablist">
@@ -116,7 +130,7 @@ export default function Item() {
           <div className="tab-body">
             {tab === 'traits' && (
               <div className="traits">
-                {nft.traits.map((t) => (
+                {(nft.traits || []).map((t) => (
                   <div key={t.type} className="trait">
                     <span className="label">{t.type}</span>
                     <strong>{t.value}</strong>
@@ -140,10 +154,10 @@ export default function Item() {
             {tab === 'details' && (
               <dl className="kv">
                 <div><dt>Contract</dt><dd className="mono">{shortAddr('0x7a3f' + nft.seed.toString(16).padStart(36, '9c') + 'e1')}</dd></div>
-                <div><dt>Token ID</dt><dd className="mono">{nft.name.split('#')[1]}</dd></div>
+                <div><dt>Token ID</dt><dd className="mono">{nft.name.split('#')[1] || nft.id}</dd></div>
                 <div><dt>Standard</dt><dd>ERC-721</dd></div>
                 <div><dt>Chain</dt><dd>Ethereum</dd></div>
-                <div><dt>Royalty</dt><dd>5%</dd></div>
+                <div><dt>Royalty</dt><dd>{nft.royalty ?? 5}%</dd></div>
               </dl>
             )}
           </div>
@@ -152,7 +166,7 @@ export default function Item() {
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <strong>Price history</strong><span className="muted small">Last 14 sales</span>
             </div>
-            <PriceChart data={[...nft.history, nft.price]} />
+            <PriceChart data={[...(nft.history || [nft.price]), nft.price]} />
           </div>
         </div>
       </div>

@@ -14,7 +14,7 @@ const FAQ = [
 ]
 
 export default function Mint() {
-  const { wallet, requireWallet, spend, toast } = useApp()
+  const { wallet, requireWallet, spend, toast, addOwned } = useApp()
   const [active, setActive] = useState(0)
   const [auto, setAuto] = useState(true)
   const [qty, setQty] = useState(1)
@@ -38,6 +38,11 @@ export default function Mint() {
     if (broke || left <= 0) return
     setStage('pending')
     setTimeout(() => {
+      const tokens = Array.from({ length: qty }, (_, i) => {
+        const n = minted + i + 1
+        return { id: `zest-${n}`, name: `Zest Genesis #${n}`, collectionName: DROP.name, seed: 9000 + n * 17, art: 'pfp', price: DROP.price, likes: 0, traits: [{ type: 'Phase', value: 'Public', rarity: 68 }, { type: 'Reveal', value: 'Pending', rarity: 100 }] }
+      })
+      addOwned(tokens, 'Minted', DROP.price)
       setMinted((m) => m + qty)
       setMine((m) => m + qty)
       spend(total)
@@ -68,7 +73,7 @@ export default function Mint() {
         <div className="mint-panel">
           <span className="eyebrow">Featured drop · by Mira Vale</span>
           <h1 className="display">{DROP.name}</h1>
-          <p className="muted" style={{ margin: 0, fontSize: 17 }}>10,000 generative pieces in lemon and ink. One seed, one work — rendered on-chain and revealed after sell-out.</p>
+          <p className="muted" style={{ margin: 0, fontSize: 17 }}>10,000 hand-drawn characters with 200+ traits — caps, halos, visors and horns. Every one is rendered on-chain from its own seed and revealed after sell-out.</p>
 
           <div className="phases">
             {DROP.phases.map((p) => (

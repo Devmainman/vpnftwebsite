@@ -8,7 +8,8 @@ import NFTArt from '../components/NFTArt'
 import NFTCard from '../components/NFTCard'
 import Countdown from '../components/Countdown'
 import FeaturedHero from '../components/FeaturedHero'
-import { Arrow, ArrowUR, Verified, Eth, Bolt } from '../components/Icons'
+import LiveFeed from '../components/LiveFeed'
+import { Arrow, ArrowUR, Verified, Eth, Bolt, Wallet, Search, Plus } from '../components/Icons'
 
 function Hero() {
   const stage = useRef(null)
@@ -153,7 +154,7 @@ function FeaturedDrop() {
         <div className="drop-info">
           <span className="eyebrow">Featured drop</span>
           <h3>{DROP.name}</h3>
-          <p className="muted">10,000 hand-tuned generative pieces in lemon and ink. Each token is rendered from its own seed — no two alike, all fully on-chain.</p>
+          <p className="muted">10,000 hand-drawn characters with 200+ traits. Each one is rendered on-chain from its own seed — no two alike.</p>
           <div>
             <div className="progress"><i style={{ width: `${pct}%` }} /></div>
             <div className="progress-meta"><span className="mono">{fmt(DROP.minted, 0)} / {fmt(DROP.supply, 0)} minted</span><span className="mono lemon">{pct.toFixed(1)}%</span></div>
@@ -172,24 +173,29 @@ function FeaturedDrop() {
 }
 
 function TopCreators() {
-  const [following, setFollowing] = useState(() => new Set())
-  const { toast } = useApp()
-  const list = useMemo(() => [...creators].sort((a, b) => b.volume - a.volume).slice(0, 9), [])
+  const { toast, following, toggleFollow } = useApp()
+  const list = useMemo(() => [...creators].sort((a, b) => b.volume - a.volume).slice(0, 10), [])
   const toggle = (c) => {
-    setFollowing((s) => { const n = new Set(s); n.has(c.id) ? n.delete(c.id) : n.add(c.id); return n })
+    toggleFollow(c.id)
     if (!following.has(c.id)) toast(`Following ${c.name}`, 'You’ll see their new drops first.')
   }
   return (
     <section className="section container reveal">
-      <div className="section-head"><div><span className="eyebrow">Leaderboard</span><h2>Top creators</h2></div></div>
-      <div className="creators">
+      <div className="section-head">
+        <div><span className="eyebrow">Leaderboard</span><h2>Top creators</h2><p className="section-sub">The artists moving the most volume this month.</p></div>
+        <Link to="/rankings" className="link-arrow">See rankings <Arrow /></Link>
+      </div>
+      <div className="ccards">
         {list.map((c, i) => (
-          <div key={c.id} className="creator">
-            <span className="creator-n">{String(i + 1).padStart(2, '0')}</span>
-            <NFTArt seed={c.seed} label={c.name} />
-            <div className="creator-info">
-              <strong>{c.name} {c.verified && <Verified />}</strong>
-              <span className="mono small muted"><Eth style={{ display: 'inline' }} /> {fmt(c.volume, 1)} sold</span>
+          <div key={c.id} className="ccard">
+            <Link to={`/creator/${c.id}`} className="ccard-banner" aria-hidden="true" tabIndex={-1}><NFTArt seed={c.seed + 5} kind="3d" /></Link>
+            <span className="ccard-rank mono">#{i + 1}</span>
+            <Link to={`/creator/${c.id}`} className="ccard-av"><NFTArt seed={c.seed} label={c.name} /></Link>
+            <Link to={`/creator/${c.id}`} className="ccard-name">{c.name} {c.verified && <Verified />}</Link>
+            <span className="muted small">{c.handle}</span>
+            <div className="ccard-stats">
+              <span><span className="label">Sold</span><strong className="mono">{fmt(c.volume, 1)} ETH</strong></span>
+              <span><span className="label">Followers</span><strong className="mono">{compact(c.followers + (following.has(c.id) ? 1 : 0))}</strong></span>
             </div>
             <button className={`follow ${following.has(c.id) ? 'on' : ''}`} onClick={() => toggle(c)}>{following.has(c.id) ? 'Following' : 'Follow'}</button>
           </div>
@@ -219,19 +225,28 @@ function FreshDrops() {
 
 function HowItWorks() {
   const steps = [
-    ['Connect', 'Link any major wallet in one tap. No sign-up forms, no email walls.'],
-    ['Discover', 'Curated drops, live rankings and filters that actually help you find signal.'],
-    ['Collect', 'Buy instantly or bid in live auctions with 0% marketplace fees.'],
-    ['Create', 'Mint your own collection and earn royalties on every resale, forever.'],
+    [Wallet, 'Connect', 'Link any major wallet in one tap. No sign-up forms, no email walls.', 'Connect wallet', null],
+    [Search, 'Discover', 'Curated drops, live rankings and filters that actually help you find signal.', 'Explore', '/explore'],
+    [Bolt, 'Collect', 'Buy instantly or bid in live auctions with 0% marketplace fees.', 'Live auctions', '/explore?status=auction'],
+    [Plus, 'Create', 'Mint your own piece and earn royalties on every resale, forever.', 'Start creating', '/create'],
   ]
+  const { wallet, setWalletOpen } = useApp()
   return (
     <section className="section container reveal">
-      <div className="section-head"><div><span className="eyebrow">How it works</span><h2>Four steps to your first piece</h2></div></div>
+      <div className="section-head">
+        <div><span className="eyebrow">How it works</span><h2>Your first piece in four steps</h2><p className="section-sub">No experience needed — most collectors are set up in under two minutes.</p></div>
+      </div>
       <div className="steps">
-        {steps.map(([t, d], i) => (
+        {steps.map(([Icon, t, d, cta, to], i) => (
           <div key={t} className="step">
-            <span className="step-n">0{i + 1}</span>
+            <div className="step-top">
+              <span className="step-ico"><Icon width="22" height="22" /></span>
+              <span className="step-n mono">0{i + 1}</span>
+            </div>
             <div><h4>{t}</h4><p>{d}</p></div>
+            {to
+              ? <Link to={to} className="step-link">{cta} <Arrow width="15" height="15" /></Link>
+              : <button className="step-link" onClick={() => setWalletOpen(true)} disabled={!!wallet}>{wallet ? 'Connected ✓' : cta} {!wallet && <Arrow width="15" height="15" />}</button>}
           </div>
         ))}
       </div>
@@ -264,6 +279,7 @@ export default function Home() {
       <Marquee />
       {/* Previous 3D card-stack hero — swap back in by rendering <Hero /> here */}
       <Rankings />
+      <LiveFeed />
       <LiveAuctions />
       <FeaturedDrop />
       <FreshDrops />

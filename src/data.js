@@ -1,4 +1,5 @@
 import { mulberry, pick } from './lib/util'
+import { registerArt } from './lib/art'
 
 export const BRAND = 'VPNFT'
 
@@ -7,7 +8,9 @@ const round = (n, d = 3) => +n.toFixed(d)
 
 export const CHAINS = ['All', 'Ethereum', 'Base', 'Polygon', 'Arbitrum', 'Solana']
 
-export const CATEGORIES =['Art', 'Generative', 'PFPs', 'Gaming', 'Photography', 'Music', 'Virtual Worlds']
+const ART_BY_CATEGORY = { PFPs: 'pfp', Gaming: 'pfp', Art: '3d', Music: '3d', 'Virtual Worlds': '3d', Generative: 'abstract', Photography: 'abstract' }
+
+export const CATEGORIES = ['Art', 'Generative', 'PFPs', 'Gaming', 'Photography', 'Music', 'Virtual Worlds']
 
 const CREATOR_NAMES = [
   'Mira Vale', 'Kofi Ansah', 'Juno Park', 'Ari Solis', 'Theo Brandt', 'Lena Okafor',
@@ -18,7 +21,7 @@ export const creators = CREATOR_NAMES.map((name, i) => ({
   id: String(i + 1),
   name,
   handle: '@' + name.toLowerCase().replace(/\s+/g, '.'),
-  seed: 1000 + i * 37,
+  seed: registerArt(1000 + i * 37, 'pfp'),
   verified: r() > 0.3,
   volume: round(r() * 900 + 40, 1),
   followers: Math.floor(r() * 48000 + 1200),
@@ -39,7 +42,8 @@ export const collections = COLLS.map(([name, category], i) => {
     name,
     category,
     chain: CHAINS[1 + (i % (CHAINS.length - 1))],
-    seed: 500 + i * 91,
+    art: ART_BY_CATEGORY[category],
+    seed: registerArt(500 + i * 91, ART_BY_CATEGORY[category]),
     creatorId: String((i % creators.length) + 1),
     verified: r() > 0.25,
     floor,
@@ -74,7 +78,8 @@ export const nfts = Array.from({ length: 60 }, (_, i) => {
     name: `${c.name.split(' ')[0]} #${Math.floor(r() * 9000) + 100}`,
     collectionId: c.id,
     category: c.category,
-    seed: 7000 + i * 131,
+    art: c.art,
+    seed: registerArt(7000 + i * 131, c.art),
     price,
     lastSale: round(price * (0.6 + r() * 0.6)),
     likes: Math.floor(r() * 900 + 4),
@@ -115,11 +120,22 @@ export const DROP = {
   minted: 6842,
   price: 0.045,
   maxPerWallet: 5,
-  previewSeeds: [9101, 9233, 9377, 9419, 9551, 9683],
+  previewSeeds: [9101, 9233, 9377, 9419, 9551, 9683].map((s) => registerArt(s, 'pfp')),
   phases: [
     { name: 'Allowlist', price: 0.035, status: 'ended', note: '1,500 wallets · 2 per wallet' },
     { name: 'Public', price: 0.045, status: 'live', note: 'Open to all · 5 per wallet' },
     { name: 'Reveal', price: null, status: 'upcoming', note: '48h after sell-out' },
   ],
   endsAt: NOW + 2 * 864e5 + 5 * 36e5 + 17 * 6e4,
+}
+
+/** Collection for any item, including ones the user created without a catalogue collection. */
+export const collectionOf = (nft) =>
+  collectionById[nft.collectionId] || { id: null, name: nft.collectionName || 'Unlisted', verified: false }
+
+/** Seven-point floor trend for sparklines. */
+export function trendFor(seed, up) {
+  const rr = mulberry(seed * 7 + 3)
+  let v = 50
+  return Array.from({ length: 7 }, (_, i) => (v += (rr() - (up ? 0.38 : 0.62)) * 18 + (i ? 0 : 0)))
 }
