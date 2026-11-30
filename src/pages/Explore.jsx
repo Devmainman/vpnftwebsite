@@ -127,7 +127,7 @@ export default function Explore() {
             <div className="empty">
               <h3>Nothing here… yet.</h3>
               <p className="muted">Try widening your price range or clearing a filter.</p>
-              <button className="btn btn-lemon" onClick={clearAll} style={{ marginTop: 16 }}>Reset filters</button>
+              <button className="btn btn-primary" onClick={clearAll} style={{ marginTop: 16 }}>Reset filters</button>
             </div>
           )}
         </section>

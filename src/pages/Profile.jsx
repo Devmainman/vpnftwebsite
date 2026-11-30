@@ -42,7 +42,7 @@ function MyProfile() {
         <span className="eyebrow">Your profile</span>
         <h1 className="display">Connect to see<br />your collection.</h1>
         <p className="muted">Your owned, created and liked items live here once a wallet is connected.</p>
-        <button className="btn btn-lemon btn-lg" onClick={() => setWalletOpen(true)}><Wallet /> Connect wallet</button>
+        <button className="btn btn-primary btn-lg" onClick={() => setWalletOpen(true)}><Wallet /> Connect wallet</button>
       </div>
     )
   }
@@ -64,7 +64,7 @@ function MyProfile() {
             <span className="muted mono small">{fmt(wallet.balance, 4)} ETH available</span>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
-            <Link to="/create" className="btn btn-lemon"><Plus /> Create</Link>
+            <Link to="/create" className="btn btn-primary"><Plus /> Create</Link>
             <button className="icon-btn" aria-label="Copy address" onClick={() => navigator.clipboard?.writeText(wallet.address).then(() => toast('Address copied'))}><Share /></button>
           </div>
         </div>
@@ -80,10 +80,10 @@ function MyProfile() {
         <div className="tab-body">
           {tab === 'owned' && (owned.length
             ? <div className="grid">{owned.map((n) => <NFTCard key={n.id} nft={n} />)}</div>
-            : <Empty title="Nothing here yet" body="Buy something on the floor or mint from a live drop." cta={<Link to="/explore" className="btn btn-lemon" style={{ marginTop: 16 }}>Explore the floor</Link>} />)}
+            : <Empty title="Nothing here yet" body="Buy something on the floor or mint from a live drop." cta={<Link to="/explore" className="btn btn-primary" style={{ marginTop: 16 }}>Explore the floor</Link>} />)}
           {tab === 'created' && (created.length
             ? <div className="grid">{created.map((n) => <NFTCard key={n.id} nft={n} />)}</div>
-            : <Empty title="You haven’t created anything" body="Upload your art and mint it in under a minute." cta={<Link to="/create" className="btn btn-lemon" style={{ marginTop: 16 }}>Create an NFT</Link>} />)}
+            : <Empty title="You haven’t created anything" body="Upload your art and mint it in under a minute." cta={<Link to="/create" className="btn btn-primary" style={{ marginTop: 16 }}>Create an NFT</Link>} />)}
           {tab === 'liked' && (liked.length
             ? <div className="grid">{liked.map((n) => <NFTCard key={n.id} nft={n} />)}</div>
             : <Empty title="No likes yet" body="Tap the heart on any piece to save it here." />)}
@@ -112,7 +112,7 @@ function CreatorProfile({ id }) {
   const colls = useMemo(() => collections.filter((c) => c.creatorId === id), [id])
   const items = useMemo(() => nfts.filter((n) => n.creatorId === id), [id])
 
-  if (!cr) return <div className="container notfound"><h1 className="display">Creator not found</h1><Link to="/" className="btn btn-lemon">Home</Link></div>
+  if (!cr) return <div className="container notfound"><h1 className="display">Creator not found</h1><Link to="/" className="btn btn-primary">Home</Link></div>
   const isFollowing = following.has(cr.id)
 
   return (
@@ -127,7 +127,7 @@ function CreatorProfile({ id }) {
             <span className="muted">{compact(cr.followers + (isFollowing ? 1 : 0))} followers</span>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
-            <button className={`btn ${isFollowing ? 'btn-ghost' : 'btn-lemon'}`} onClick={() => { toggleFollow(cr.id); if (!isFollowing) toast(`Following ${cr.name}`, 'Their new drops will show up first.') }}>
+            <button className={`btn ${isFollowing ? 'btn-ghost' : 'btn-primary'}`} onClick={() => { toggleFollow(cr.id); if (!isFollowing) toast(`Following ${cr.name}`, 'Their new drops will show up first.') }}>
               {isFollowing ? 'Following' : 'Follow'}
             </button>
             <button className="icon-btn" aria-label="Share" onClick={() => navigator.clipboard?.writeText(window.location.href).then(() => toast('Link copied'))}><Share /></button>

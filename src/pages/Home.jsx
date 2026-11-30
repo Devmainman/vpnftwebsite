@@ -1,7 +1,7 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../context'
-import { nfts, creators, getRanking, CATEGORIES, DROP, collectionById } from '../data'
+import { nfts, creators, getRanking, CATEGORIES, DROP, collectionById, creatorById } from '../data'
 import { fmt, compact } from '../lib/util'
 import useReveal from '../lib/useReveal'
 import NFTArt from '../components/NFTArt'
@@ -12,77 +12,64 @@ import LiveFeed from '../components/LiveFeed'
 import { Arrow, ArrowUR, Verified, Eth, Bolt, Wallet, Search, Plus } from '../components/Icons'
 
 function Hero() {
-  const stage = useRef(null)
-  const [a, b, c] = [nfts[3], nfts[10], nfts[17]]
-  const onMove = (e) => {
-    const r = stage.current.getBoundingClientRect()
-    stage.current.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
-    stage.current.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
-  }
-  const reset = () => { stage.current.style.setProperty('--mx', 0); stage.current.style.setProperty('--my', 0) }
-
-  const HCard = ({ nft, cls }) => (
-    <Link to={`/item/${nft.id}`} className={`hcard ${cls}`}>
-      <NFTArt seed={nft.seed} label={nft.name} />
-      <div className="hcard-meta">
-        <div><span className="label">{collectionById[nft.collectionId].name}</span><strong>{nft.name}</strong></div>
-        <span className="mono lemon">{fmt(nft.price, 2)} ETH</span>
-      </div>
-    </Link>
-  )
+  const feat = useMemo(() => nfts.find((n) => n.art === 'pfp' && n.status === 'auction') || nfts[0], [])
+  const coll = collectionById[feat.collectionId]
+  const creator = creatorById[feat.creatorId]
+  const side = useMemo(() => nfts.filter((n) => n.id !== feat.id && n.art !== 'abstract').slice(0, 3), [feat])
 
   return (
-    <section className="hero">
-      <div className="hero-grid-bg" />
-      <div className="hero-glow" />
-      <div className="container hero-inner">
-        <div>
-          <span className="eyebrow">Season 04 · 0% creator fees</span>
-          <h1 className="display">Collect<br />the <span className="hl">unreal.</span></h1>
-          <p className="hero-sub">A curated home for generative art, PFPs and one-of-ones — bid live, mint drops the moment they land, and keep royalties flowing to the people who make the work.</p>
-          <div className="hero-ctas">
-            <Link to="/explore" className="btn btn-lemon btn-lg">Start exploring <Arrow /></Link>
-            <Link to="/mint" className="btn btn-ghost btn-lg"><Bolt /> Mint Zest Genesis</Link>
-          </div>
-          <div className="hero-stats">
-            <div><strong>48.2K<em>+</em></strong><span className="muted small">Artworks</span></div>
-            <div><strong>12.9K<em>+</em></strong><span className="muted small">Artists</span></div>
-            <div><strong>311K<em>Ξ</em></strong><span className="muted small">Volume traded</span></div>
+    <section className="ed-hero container">
+      <div className="ed-hero-meta">
+        <span className="mono-label">Vol. 04 — Winter season</span>
+        <span className="mono-label hide-sm">Digital art · PFPs · Generative</span>
+        <span className="mono-label">0% marketplace fees</span>
+      </div>
+
+      <div className="ed-hero-grid">
+        <div className="ed-hero-copy">
+          <h1 className="ed-h1">Digital art,<br /><em>owned.</em></h1>
+          <p className="ed-lead">An independent marketplace for collectors who care about the work. Buy, bid and mint one-of-a-kind pieces from 12,900 artists — with every royalty paid, forever.</p>
+          <div className="ed-ctas">
+            <Link to="/explore" className="btn btn-primary btn-lg">Explore the index <Arrow /></Link>
+            <Link to="/create" className="btn btn-ghost btn-lg">Start creating</Link>
           </div>
         </div>
 
-        <div className="hero-stage" ref={stage} onMouseMove={onMove} onMouseLeave={reset}>
-          <div className="stack">
-            <HCard nft={a} cls="c1" />
-            <HCard nft={b} cls="c2" />
-            <HCard nft={c} cls="c3" />
+        <figure className="ed-feature">
+          <span className="ed-feature-no mono">No. {feat.id.padStart(3, '0')}</span>
+          <Link to={`/item/${feat.id}`} className="ed-feature-art" aria-label={feat.name}><NFTArt seed={feat.seed} label={feat.name} /></Link>
+          <figcaption>
+            <div>
+              <strong>{feat.name}</strong>
+              <span className="muted">{creator.name}, 2026 — {coll.name}</span>
+            </div>
+            <div className="ed-feature-bid">
+              <span className="mono-label">Current bid</span>
+              <strong className="mono">{fmt(feat.price, 3)} ETH</strong>
+              <span className="mono small muted"><Countdown to={feat.endsAt} /></span>
+            </div>
+          </figcaption>
+          <div className="ed-side" aria-hidden="true">
+            {side.map((n) => <Link key={n.id} to={`/item/${n.id}`} tabIndex={-1}><NFTArt seed={n.seed} /></Link>)}
           </div>
-          <svg className="spin-badge" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
-            <circle cx="60" cy="60" r="58" fill="#0A0A0A" stroke="#2f2f2f" />
-            <text><textPath href="#circ">mint live · mint live · mint live ·</textPath></text>
-            <path d="M60 44v32M44 60h32" stroke="#E4FF1A" strokeWidth="4" strokeLinecap="round" />
-          </svg>
-          <div className="float-chip f1">
-            <Bolt />
-            <div>Live bid · {fmt(c.price * 1.2, 2)} ETH<small>ends in <Countdown to={c.endsAt} /></small></div>
-          </div>
-          <div className="float-chip f2">
-            <div className="avatar-stack">{creators.slice(0, 4).map((cr) => <NFTArt key={cr.id} seed={cr.seed} />)}</div>
-            <div>2.4K collectors<small className="muted">online right now</small></div>
-          </div>
-        </div>
+        </figure>
       </div>
+
+      <dl className="ed-stats">
+        <div><dt>Works listed</dt><dd>48,200</dd></div>
+        <div><dt>Artists</dt><dd>12,900</dd></div>
+        <div><dt>Volume traded</dt><dd>311K <small>ETH</small></dd></div>
+        <div><dt>Marketplace fee</dt><dd>0%</dd></div>
+      </dl>
     </section>
   )
 }
 
-function Marquee() {
-  const items = ['Mint live', '0% creator fees', 'Forever royalties', 'Live auctions', 'Verified drops', 'Gas-light listings']
-  const row = [...items, ...items]
+function Ticker() {
+  const items = useMemo(() => nfts.slice(0, 14).map((n, i) => `${n.name} ${i % 3 === 0 ? 'sold' : i % 3 === 1 ? 'bid' : 'listed'} ${fmt(n.price, 2)} ETH`), [])
   return (
-    <div className="marquee" aria-hidden="true">
-      <div className="marquee-track">{[...row, ...row].map((t, i) => <span key={i}>{t}</span>)}</div>
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">{[...items, ...items].map((t, i) => <span key={i}>{t}</span>)}</div>
     </div>
   )
 }
@@ -149,7 +136,7 @@ function FeaturedDrop() {
       <div className="drop">
         <div className="drop-art">
           <NFTArt seed={DROP.previewSeeds[0]} label={DROP.name} />
-          <span className="chip chip-lemon"><i className="live-dot" style={{ background: '#0A0A0A' }} /> Public mint live</span>
+          <span className="chip chip-accent"><i className="live-dot on-accent" /> Public mint live</span>
         </div>
         <div className="drop-info">
           <span className="eyebrow">Featured drop</span>
@@ -157,7 +144,7 @@ function FeaturedDrop() {
           <p className="muted">10,000 hand-drawn characters with 200+ traits. Each one is rendered on-chain from its own seed — no two alike.</p>
           <div>
             <div className="progress"><i style={{ width: `${pct}%` }} /></div>
-            <div className="progress-meta"><span className="mono">{fmt(DROP.minted, 0)} / {fmt(DROP.supply, 0)} minted</span><span className="mono lemon">{pct.toFixed(1)}%</span></div>
+            <div className="progress-meta"><span className="mono">{fmt(DROP.minted, 0)} / {fmt(DROP.supply, 0)} minted</span><span className="mono accent">{pct.toFixed(1)}%</span></div>
           </div>
           <div className="stat-row">
             <div className="stat"><span className="label">Price</span><strong className="mono">{DROP.price} ETH</strong></div>
@@ -165,7 +152,7 @@ function FeaturedDrop() {
             <div className="stat"><span className="label">Royalty</span><strong className="mono">5%</strong></div>
           </div>
           <div><span className="label" style={{ marginBottom: 8 }}>Public sale ends in</span><Countdown to={DROP.endsAt} variant="blocks" /></div>
-          <Link to="/mint" className="btn btn-lemon btn-lg">Go to mint <ArrowUR /></Link>
+          <Link to="/mint" className="btn btn-primary btn-lg">Go to mint <ArrowUR /></Link>
         </div>
       </div>
     </section>
@@ -275,10 +262,10 @@ export default function Home() {
   useReveal()
   return (
     <>
-      <FeaturedHero />
-      <Marquee />
-      {/* Previous 3D card-stack hero — swap back in by rendering <Hero /> here */}
+      <Hero />
+      <Ticker />
       <Rankings />
+      <FeaturedHero />
       <LiveFeed />
       <LiveAuctions />
       <FeaturedDrop />

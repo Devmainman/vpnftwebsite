@@ -6,13 +6,13 @@ const INK = '#0A0A0A'
 
 /* ---------- Abstract (original 5 styles) ---------- */
 const PALETTES = [
-  ['#0A0A0A', '#E4FF1A', '#F5F5F0', '#2E2E2E'],
-  ['#E4FF1A', '#0A0A0A', '#FF5C39', '#F5F5F0'],
-  ['#111111', '#B6FF3B', '#5CE1E6', '#E4FF1A'],
-  ['#161616', '#FFD60A', '#FF7AC6', '#F5F5F0'],
-  ['#F5F5F0', '#0A0A0A', '#E4FF1A', '#7B61FF'],
-  ['#0D0D0D', '#7B61FF', '#E4FF1A', '#00F5A0'],
-  ['#E4FF1A', '#111111', '#7B61FF', '#FFFFFF'],
+  ['#111110', '#FF4F1A', '#F1EEE6', '#2B4BFF'],
+  ['#F1EEE6', '#111110', '#FF4F1A', '#F2B705'],
+  ['#2B4BFF', '#F1EEE6', '#FF4F1A', '#111110'],
+  ['#FF4F1A', '#111110', '#F1EEE6', '#FFB5C8'],
+  ['#E9E3D3', '#1E5C3A', '#FF4F1A', '#111110'],
+  ['#111110', '#F2B705', '#FFB5C8', '#F1EEE6'],
+  ['#FFB5C8', '#111110', '#2B4BFF', '#FF4F1A'],
 ]
 
 function abstract(r, id) {
@@ -82,9 +82,9 @@ function abstract(r, id) {
 }
 
 /* ---------- Characters (original sticker-style collectibles) ---------- */
-const BGS = ['#E4FF1A', '#7B61FF', '#FF7AC6', '#5CE1E6', '#00F5A0', '#FF5C39', '#F5F5F0', '#161616', '#FFD60A']
-const SKINS = ['#E4FF1A', '#F5F5F0', '#B9A8FF', '#7CF5C8', '#FFB4D9', '#FFD60A', '#9EE7FF', '#2B2B2B', '#FF8A5C']
-const ACCENTS = ['#E4FF1A', '#FF5C39', '#7B61FF', '#00F5A0', '#FF7AC6', '#5CE1E6', '#F5F5F0']
+const BGS = ['#FF4F1A', '#2B4BFF', '#F2B705', '#FFB5C8', '#1E5C3A', '#E9E3D3', '#111110', '#9FD3C7', '#C8B6FF']
+const SKINS = ['#F1EEE6', '#F2B705', '#FFB5C8', '#9FD3C7', '#FF8A5C', '#C8B6FF', '#E8D5B5', '#2B2B2B', '#FFE66D']
+const ACCENTS = ['#FF4F1A', '#2B4BFF', '#F2B705', '#1E5C3A', '#FFB5C8', '#111110', '#F1EEE6']
 
 function character(r, id) {
   const bg = pick(r, BGS)
@@ -185,7 +185,7 @@ function character(r, id) {
     els.push(<circle key="btn" cx="200" cy={top - 14} r="10" fill={acc} {...S} />)
   } else if (a === 2) { // halo
     els.push(<ellipse key="halo0" cx="200" cy={top - 34} rx="72" ry="18" fill="none" stroke={INK} strokeWidth="18" />)
-    els.push(<ellipse key="halo" cx="200" cy={top - 34} rx="72" ry="18" fill="none" stroke="#E4FF1A" strokeWidth="8" />)
+    els.push(<ellipse key="halo" cx="200" cy={top - 34} rx="72" ry="18" fill="none" stroke="#FFD60A" strokeWidth="8" />)
   } else if (a === 3) { // antenna
     els.push(<path key="ant" d={`M200 ${top} L200 ${top - 56}`} {...S} />)
     els.push(<circle key="antb" cx="200" cy={top - 66} r="16" fill={acc} {...S} />)
@@ -209,11 +209,11 @@ function character(r, id) {
 
 /* ---------- Glossy 3D scenes ---------- */
 const SCENES = [
-  ['#0D0D0D', '#1d1d1d', ['#E4FF1A', '#7B61FF', '#F5F5F0']],
-  ['#E4FF1A', '#c6e000', ['#0A0A0A', '#7B61FF', '#FF7AC6']],
-  ['#1a1033', '#0b0718', ['#E4FF1A', '#FF7AC6', '#5CE1E6']],
-  ['#F5F5F0', '#d9d9d2', ['#E4FF1A', '#0A0A0A', '#FF5C39']],
-  ['#06231c', '#02110d', ['#00F5A0', '#E4FF1A', '#F5F5F0']],
+  ['#111110', '#1d1c1a', ['#FF4F1A', '#F1EEE6', '#2B4BFF']],
+  ['#FF4F1A', '#d63c0c', ['#111110', '#F1EEE6', '#F2B705']],
+  ['#2B4BFF', '#1a33c9', ['#F2B705', '#F1EEE6', '#FF4F1A']],
+  ['#E9E3D3', '#d4ccb8', ['#111110', '#FF4F1A', '#2B4BFF']],
+  ['#1E5C3A', '#123b25', ['#F2B705', '#F1EEE6', '#FFB5C8']],
 ]
 
 function scene3d(r, id) {

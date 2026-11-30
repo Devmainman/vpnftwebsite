@@ -35,16 +35,10 @@ export default function FeaturedHero() {
   const thumbs = slide ? Array.from({ length: 14 }, (_, i) => slide.seed * 13 + i * 97) : []
 
   return (
-    <section className="fh container">
-      <div className="fh-intro">
-        <div>
-          <h1 className="fh-h1">Collect the <span className="hl">unreal.</span></h1>
-          <p className="fh-sub">Discover, buy and mint one-of-a-kind digital art across every major chain — with 0% marketplace fees.</p>
-        </div>
-        <div className="fh-intro-ctas">
-          <Link to="/explore" className="btn btn-lemon btn-lg">Explore NFTs <Arrow /></Link>
-          <Link to="/create" className="btn btn-ghost btn-lg">Create</Link>
-        </div>
+    <section className="section fh container reveal">
+      <div className="section-head">
+        <div><span className="eyebrow">Spotlight</span><h2>Featured collections</h2><p className="section-sub">Hand-picked by our curators and refreshed every day.</p></div>
+        <Link to="/explore" className="link-arrow">All collections <Arrow /></Link>
       </div>
 
       <div className="fh-chains" role="tablist" aria-label="Filter by chain">

@@ -21,8 +21,8 @@ export const Chevron = I(<path d="m6 9 6 6 6-6" />)
 
 export const Verified = (props) => (
   <svg width="15" height="15" viewBox="0 0 24 24" aria-label="Verified" {...props}>
-    <path fill="#E4FF1A" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1L2.6 15.8l1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.2L12 1.5Z" />
-    <path d="m8 12.2 2.7 2.7L16.2 9.3" stroke="#0A0A0A" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path style={{ fill: 'var(--accent)' }} d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1L2.6 15.8l1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.2L12 1.5Z" />
+    <path d="m8 12.2 2.7 2.7L16.2 9.3" style={{ stroke: 'var(--on-accent)' }} strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
 

@@ -16,7 +16,7 @@ export default function Collection() {
   const [watch, setWatch] = useState(false)
   const items = useMemo(() => nfts.filter((n) => n.collectionId === id).sort(SORTS[sort][1]), [id, sort])
 
-  if (!c) return <div className="container notfound"><h1 className="display">Collection not found</h1><Link to="/explore" className="btn btn-lemon">Explore</Link></div>
+  if (!c) return <div className="container notfound"><h1 className="display">Collection not found</h1><Link to="/explore" className="btn btn-primary">Explore</Link></div>
   const creator = creatorById[c.creatorId]
 
   const stats = [
@@ -39,7 +39,7 @@ export default function Collection() {
             <span className="muted">by <strong style={{ color: 'var(--text)' }}>{creator.name}</strong></span>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
-            <button className={`btn ${watch ? 'btn-ghost' : 'btn-lemon'}`} onClick={() => { setWatch(!watch); if (!watch) toast('Added to watchlist', c.name) }}>{watch ? 'Watching' : 'Watch'}</button>
+            <button className={`btn ${watch ? 'btn-ghost' : 'btn-primary'}`} onClick={() => { setWatch(!watch); if (!watch) toast('Added to watchlist', c.name) }}>{watch ? 'Watching' : 'Watch'}</button>
             <button className="icon-btn" aria-label="Share" onClick={() => navigator.clipboard?.writeText(window.location.href).then(() => toast('Link copied'))}><Share /></button>
           </div>
         </div>

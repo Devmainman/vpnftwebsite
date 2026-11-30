@@ -19,13 +19,13 @@ function PriceChart({ data }) {
     <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" role="img" aria-label="Price history">
       <defs>
         <linearGradient id="pc" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#E4FF1A" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#E4FF1A" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: 'var(--accent)', stopOpacity: 0.35 }} />
+          <stop offset="1" style={{ stopColor: 'var(--accent)', stopOpacity: 0 }} />
         </linearGradient>
       </defs>
       <path d={area} fill="url(#pc)" />
-      <polyline points={line} fill="none" stroke="#E4FF1A" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-      <circle cx={last[0]} cy={last[1]} r="5" fill="#E4FF1A" />
+      <polyline points={line} fill="none" style={{ stroke: 'var(--accent)' }} strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+      <circle cx={last[0]} cy={last[1]} r="5" style={{ fill: 'var(--accent)' }} />
     </svg>
   )
 }
@@ -49,7 +49,7 @@ export default function Item() {
   }, [nft])
 
   if (!nft) {
-    return <div className="container notfound"><h1 className="display">Item not found</h1><Link to="/explore" className="btn btn-lemon">Back to explore</Link></div>
+    return <div className="container notfound"><h1 className="display">Item not found</h1><Link to="/explore" className="btn btn-primary">Back to explore</Link></div>
   }
 
   const c = collectionOf(nft)
@@ -73,7 +73,7 @@ export default function Item() {
         <div className="item-media">
           <div className="item-art"><ItemArt nft={nft} /></div>
           <div className="item-tools">
-            <button className={`btn btn-ghost btn-sm ${liked ? 'lemon' : ''}`} onClick={() => toggleLike(nft.id)}>
+            <button className={`btn btn-ghost btn-sm ${liked ? 'accent' : ''}`} onClick={() => toggleLike(nft.id)}>
               <Heart width="15" height="15" style={liked ? { fill: 'currentColor' } : undefined} /> {(nft.likes || 0) + (liked ? 1 : 0)}
             </button>
             <button className="btn btn-ghost btn-sm" onClick={share}><Share width="15" height="15" /> Share</button>
@@ -107,14 +107,14 @@ export default function Item() {
               <>
                 <div className="owned-note"><Check width="16" height="16" /> You own this piece</div>
                 <div className="buybox-actions">
-                  <button className="btn btn-lemon btn-lg" onClick={() => toast('Listed for sale', `${nft.name} · ${fmt(nft.price * 1.2, 3)} ETH`)}>List for sale</button>
+                  <button className="btn btn-primary btn-lg" onClick={() => toast('Listed for sale', `${nft.name} · ${fmt(nft.price * 1.2, 3)} ETH`)}>List for sale</button>
                   <button className="btn btn-ghost btn-lg" onClick={() => toast('Transfer started', 'Confirm in your wallet to send it.', 'info')}>Transfer</button>
                 </div>
               </>
             ) : (
               <>
                 <div className="buybox-actions">
-                  <button className="btn btn-lemon btn-lg" onClick={() => openCheckout(nft)}><Bolt /> {isAuction ? 'Place bid' : 'Buy now'}</button>
+                  <button className="btn btn-primary btn-lg" onClick={() => openCheckout(nft)}><Bolt /> {isAuction ? 'Place bid' : 'Buy now'}</button>
                   <button className="btn btn-ghost btn-lg" onClick={() => openCheckout({ ...nft, status: 'auction', price: +(nft.price * 0.9).toFixed(3) })}>Make offer</button>
                 </div>
                 <span className="tiny muted">0% marketplace fee · 5% creator royalty included · {nft.bids || 0} bids so far</span>

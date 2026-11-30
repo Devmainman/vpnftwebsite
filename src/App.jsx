@@ -26,7 +26,7 @@ function NotFound() {
       <span className="eyebrow">404</span>
       <h1 className="display">This piece got burned.</h1>
       <p className="muted">The page you’re looking for doesn’t exist — or was never minted.</p>
-      <Link to="/" className="btn btn-lemon">Back home</Link>
+      <Link to="/" className="btn btn-primary">Back home</Link>
     </section>
   )
 }

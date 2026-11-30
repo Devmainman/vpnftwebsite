@@ -51,7 +51,7 @@ export function WalletModal() {
           <button key={w.name} className="wallet-row" onClick={() => pickWallet(w.name)} disabled={!!busy}>
             <span className="wallet-ico" style={{ background: w.grad }}>{w.name[0]}</span>
             <span className="wallet-name">{w.name}</span>
-            {busy === w.name ? <span className="spinner" /> : w.tag && <span className="chip chip-lemon">{w.tag}</span>}
+            {busy === w.name ? <span className="spinner" /> : w.tag && <span className="chip chip-accent">{w.tag}</span>}
           </button>
         ))}
       </div>
@@ -107,7 +107,7 @@ export function CheckoutModal() {
           <p className="muted small">{isAuction ? 'We’ll notify you if someone outbids you.' : 'The item will appear in your wallet within a few blocks.'}</p>
           <div className="co-done-actions">
             <Link to="/profile" className="btn btn-ghost" onClick={() => setCheckout(null)}>View in profile</Link>
-            <button className="btn btn-lemon" onClick={() => setCheckout(null)}>Done</button>
+            <button className="btn btn-primary" onClick={() => setCheckout(null)}>Done</button>
           </div>
         </div>
       ) : (
@@ -124,12 +124,12 @@ export function CheckoutModal() {
           )}
           <dl className="co-sum">
             <div><dt>{isAuction ? 'Bid' : 'Price'}</dt><dd className="mono">{fmt(amount || 0, 4)} ETH</dd></div>
-            <div><dt>Marketplace fee</dt><dd className="mono lemon">0%</dd></div>
+            <div><dt>Marketplace fee</dt><dd className="mono accent">0%</dd></div>
             <div><dt>Creator royalty</dt><dd className="mono">included</dd></div>
             <div className="co-total"><dt>Total</dt><dd className="mono">{fmt(total || 0, 4)} ETH</dd></div>
           </dl>
           {broke && <p className="err small">Insufficient balance — you have {fmt(wallet.balance, 3)} ETH.</p>}
-          <button className="btn btn-lemon btn-block btn-lg" disabled={stage === 'pending' || invalid || broke} onClick={confirm}>
+          <button className="btn btn-primary btn-block btn-lg" disabled={stage === 'pending' || invalid || broke} onClick={confirm}>
             {stage === 'pending' ? <><span className="spinner dark" /> Confirm in wallet…</> : isAuction ? 'Place bid' : 'Confirm purchase'}
           </button>
         </>

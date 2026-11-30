@@ -58,7 +58,7 @@ export default function Mint() {
       <div className="mint">
         <div>
           <div className="mint-art">
-            <span className="chip chip-lemon"><i className="live-dot" style={{ background: '#0A0A0A' }} /> Public mint live</span>
+            <span className="chip chip-accent"><i className="live-dot on-accent" /> Public mint live</span>
             {DROP.previewSeeds.map((s, i) => <NFTArt key={s} seed={s} className={i === active ? 'show' : ''} label={`Preview ${i + 1}`} />)}
           </div>
           <div className="mint-thumbs">
@@ -81,7 +81,7 @@ export default function Mint() {
                 <span className="phase-dot" />
                 <div><strong>{p.name}</strong><div className="small muted">{p.note}</div></div>
                 <div style={{ textAlign: 'right' }}>
-                  <span className={`chip ${p.status === 'live' ? 'chip-lemon' : 'chip-line'}`}>{p.status === 'live' ? 'Live' : p.status === 'ended' ? 'Ended' : 'Soon'}</span>
+                  <span className={`chip ${p.status === 'live' ? 'chip-accent' : 'chip-line'}`}>{p.status === 'live' ? 'Live' : p.status === 'ended' ? 'Ended' : 'Soon'}</span>
                   {p.price && <div className="mono small" style={{ marginTop: 4 }}>{p.price} ETH</div>}
                 </div>
               </div>
@@ -91,7 +91,7 @@ export default function Mint() {
           <div className="minter">
             <div>
               <div className="progress"><i style={{ width: `${pct}%` }} /></div>
-              <div className="progress-meta"><span className="mono">{fmt(minted, 0)} / {fmt(DROP.supply, 0)}</span><span className="mono lemon">{pct.toFixed(1)}% minted</span></div>
+              <div className="progress-meta"><span className="mono">{fmt(minted, 0)} / {fmt(DROP.supply, 0)}</span><span className="mono accent">{pct.toFixed(1)}% minted</span></div>
             </div>
             <div className="minter-row">
               <div>
@@ -104,11 +104,11 @@ export default function Mint() {
               </div>
               <div style={{ textAlign: 'right' }}>
                 <span className="label">Total</span>
-                <div className="mono" style={{ fontSize: 30, fontWeight: 700 }}>{fmt(total, 3)} <span className="lemon">ETH</span></div>
+                <div className="mono" style={{ fontSize: 30, fontWeight: 700 }}>{fmt(total, 3)} <span className="accent">ETH</span></div>
               </div>
             </div>
             {broke && <span className="err small">Insufficient balance.</span>}
-            <button className="btn btn-lemon btn-lg btn-block" onClick={mint} disabled={stage !== 'idle' || left <= 0 || broke}>
+            <button className="btn btn-primary btn-lg btn-block" onClick={mint} disabled={stage !== 'idle' || left <= 0 || broke}>
               {stage === 'pending' ? <><span className="spinner dark" /> Minting…</>
                 : stage === 'done' ? <><Check /> Minted!</>
                   : left <= 0 ? 'Wallet limit reached'

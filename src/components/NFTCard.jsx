@@ -18,8 +18,8 @@ export default function NFTCard({ nft }) {
       <div className="card-media">
         <Link to={`/item/${nft.id}`} aria-label={nft.name}><ItemArt nft={nft} /></Link>
         {isAuction && <span className="chip chip-dark card-timer"><Clock width="13" height="13" /><Countdown to={nft.endsAt} /></span>}
-        {!mine && nft.status === 'new' && <span className="chip chip-lemon card-timer">New</span>}
-        {mine && <span className="chip chip-lemon card-timer"><Check width="13" height="13" /> Owned</span>}
+        {!mine && nft.status === 'new' && <span className="chip chip-accent card-timer">New</span>}
+        {mine && <span className="chip chip-accent card-timer"><Check width="13" height="13" /> Owned</span>}
         <button className={`like ${liked ? 'on' : ''}`} aria-pressed={liked} aria-label="Like" onClick={() => toggleLike(nft.id)}>
           <Heart width="14" height="14" /> {(nft.likes || 0) + (liked ? 1 : 0)}
         </button>
@@ -36,7 +36,7 @@ export default function NFTCard({ nft }) {
           </div>
           {mine
             ? <Link to={`/item/${nft.id}`} className="btn btn-sm btn-ghost card-cta">View</Link>
-            : <button className="btn btn-sm btn-lemon card-cta" onClick={() => openCheckout(nft)}>{isAuction ? 'Place bid' : 'Buy now'}</button>}
+            : <button className="btn btn-sm btn-primary card-cta" onClick={() => openCheckout(nft)}>{isAuction ? 'Place bid' : 'Buy now'}</button>}
         </div>
       </div>
     </article>

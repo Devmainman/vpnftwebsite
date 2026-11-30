@@ -120,7 +120,7 @@ export default function Navbar() {
               )}
             </div>
           ) : (
-            <button className="btn btn-lemon" onClick={() => setWalletOpen(true)}><Wallet /> <span className="hide-sm">Connect</span></button>
+            <button className="btn btn-primary" onClick={() => setWalletOpen(true)}><Wallet /> <span className="hide-sm">Connect</span></button>
           )}
           <button className="icon-btn nav-burger" aria-label="Menu" onClick={() => setDrawer(true)}><Menu /></button>
         </div>

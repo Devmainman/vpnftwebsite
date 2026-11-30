@@ -179,7 +179,7 @@ export default function Create() {
               </label>
             </div>
             <label className="field">
-              <span className="label">Creator royalty · <strong className="lemon">{form.royalty}%</strong></span>
+              <span className="label">Creator royalty · <strong className="accent">{form.royalty}%</strong></span>
               <input type="range" min="0" max="10" step="0.5" value={form.royalty} onChange={set('royalty')} className="range-input" />
               <span className="tiny muted">Paid to you on every resale, forever.</span>
             </label>
@@ -200,10 +200,10 @@ export default function Create() {
           </article>
           <dl className="co-sum">
             <div><dt>You receive</dt><dd className="mono">{fmt(preview.price, 4)} ETH</dd></div>
-            <div><dt>Marketplace fee</dt><dd className="mono lemon">0%</dd></div>
+            <div><dt>Marketplace fee</dt><dd className="mono accent">0%</dd></div>
             <div><dt>Est. gas</dt><dd className="mono">~0.002 ETH</dd></div>
           </dl>
-          <button className="btn btn-lemon btn-lg btn-block" type="submit">
+          <button className="btn btn-primary btn-lg btn-block" type="submit">
             <Bolt /> {wallet ? 'Create & list' : 'Connect & create'}
           </button>
         </aside>
@@ -218,7 +218,7 @@ export default function Create() {
             </div>
           ))}
         </div>
-        {step >= STEPS.length && <button className="btn btn-lemon btn-block" onClick={finish}>View in profile</button>}
+        {step >= STEPS.length && <button className="btn btn-primary btn-block" onClick={finish}>View in profile</button>}
       </Modal>
     </div>
   )

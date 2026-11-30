@@ -59,7 +59,7 @@ export default function Rankings() {
         <div className="stat"><span className="label">{win} volume</span><strong className="mono">{compact(totals.vol)} ETH</strong></div>
         <div className="stat"><span className="label">Collections up</span><strong className="mono up">{totals.up} / 12</strong></div>
         <div className="stat"><span className="label">Unique owners</span><strong className="mono">{compact(totals.owners)}</strong></div>
-        <div className="stat"><span className="label">Marketplace fee</span><strong className="mono lemon">0%</strong></div>
+        <div className="stat"><span className="label">Marketplace fee</span><strong className="mono accent">0%</strong></div>
       </div>
 
       <div className="toolbar" style={{ marginTop: 28 }}>

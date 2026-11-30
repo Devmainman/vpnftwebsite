@@ -27,7 +27,7 @@ export default function Footer() {
               setEmail('')
             }}>
               <input type="email" placeholder="you@domain.xyz" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
-              <button className="btn btn-lemon btn-sm" aria-label="Subscribe"><Arrow /></button>
+              <button className="btn btn-primary btn-sm" aria-label="Subscribe"><Arrow /></button>
             </form>
           </div>
           {cols.map(([title, items]) => (
