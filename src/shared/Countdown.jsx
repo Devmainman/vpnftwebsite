@@ -1,4 +1,4 @@
-import { useNow, splitTime, pad } from '../lib/util'
+import { useNow, splitTime, pad } from './util'
 
 export default function Countdown({ to, variant = 'inline' }) {
   const now = useNow()

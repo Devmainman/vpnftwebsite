@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react'
-import { mulberry, pick } from '../lib/util'
-import { ART_KIND, shade } from '../lib/art'
+import { mulberry, pick, shade } from './util'
+import { API_BASE_URL } from './api'
 
 const INK = '#0A0A0A'
 
@@ -280,7 +280,7 @@ function scene3d(r, id) {
 const BUILDERS = { abstract, pfp: character, '3d': scene3d }
 
 function NFTArt({ seed, kind, className = '', label }) {
-  const k = kind || ART_KIND.get(seed) || 'abstract'
+  const k = BUILDERS[kind] ? kind : 'abstract'
   const { bg, els, defs } = useMemo(() => BUILDERS[k](mulberry(seed), `a${k}${seed}`), [seed, k])
   return (
     <svg className={`nft-art ${className}`} viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"
@@ -294,8 +294,9 @@ function NFTArt({ seed, kind, className = '', label }) {
 
 export default memo(NFTArt)
 
-/** Renders an uploaded image when the item has one, otherwise its generated art. */
+/** Renders an uploaded image (served by the API) when the item has one, otherwise its generated art. */
 export function ItemArt({ nft, className = '' }) {
-  if (nft.image) return <img src={nft.image} alt={nft.name} className={`nft-art ${className}`} style={{ objectFit: 'cover' }} />
+  if (nft.preview) return <img src={nft.preview} alt={nft.name} className={`nft-art ${className}`} style={{ objectFit: 'cover' }} />
+  if (nft.hasImage) return <img src={`${API_BASE_URL}/nfts/${nft.id}/image`} alt={nft.name} loading="lazy" className={`nft-art ${className}`} style={{ objectFit: 'cover' }} />
   return <NFTArt seed={nft.seed} kind={nft.art} label={nft.name} className={className} />
 }

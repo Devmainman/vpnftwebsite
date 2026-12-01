@@ -551,8 +551,8 @@ select.input { height: 46px; padding: 0 14px; }
 .rtable td { padding: 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .rtable tbody tr { transition: background 0.15s; }
 .rtable tbody tr:hover { background: var(--paper-2); }
-.rtable td:first-child { font-family: var(--display); font-size: 26px; }
-.rtable tbody tr:nth-child(-n + 3) td:first-child { color: var(--accent); }
+.rank-table td:first-child { font-family: var(--display); font-size: 26px; }
+.rank-table tbody tr:nth-child(-n + 3) td:first-child { color: var(--accent); }
 .rtable .num { text-align: right; }
 .rt-name { display: flex; align-items: center; gap: 12px; }
 .rt-name .nft-art { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid var(--ink); }
@@ -747,3 +747,11 @@ select.input { height: 46px; padding: 0 14px; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Shared by landing, auth and dashboard ---------- */
+.u-link { text-decoration: underline; text-underline-offset: 3px; }
+.u-link:hover { color: var(--accent); }
+.form-error { margin: 0; padding: 10px 12px; border: 1px solid var(--down); background: #fbe9e4; color: var(--down); font-size: 14px; }
+.loading { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 64px 0; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.is-stale { opacity: 0.55; transition: opacity 0.2s; }
+.acct-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--up); flex-shrink: 0; }
