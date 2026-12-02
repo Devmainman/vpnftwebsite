@@ -44,6 +44,8 @@
 @media (max-width: 640px) {
   .ln-nav-inner { height: 58px; gap: 12px; }
   .ln-actions { gap: 12px; }
+  .ln-login { display: none; }
+  .ln-actions .btn { padding: 0 14px; }
   .ln-features { grid-template-columns: 1fr; }
   .ln-feature + .ln-feature { border-left: 0; border-top: 1px solid var(--ink); }
   .ln-strip { grid-template-columns: repeat(2, 1fr); }
