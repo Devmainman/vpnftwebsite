@@ -23,6 +23,8 @@ import Activity from './dashboard/pages/Activity'
 import Watchlist from './dashboard/pages/Watchlist'
 import Settings from './dashboard/pages/Settings'
 import Wallet from './dashboard/pages/Wallet'
+import Deposit from './dashboard/pages/Deposit'
+import Withdraw from './dashboard/pages/Withdraw'
 import Admin from './dashboard/pages/Admin'
 
 /** Dashboard routes need a logged-in user; otherwise go to /auth and come back afterwards. */
@@ -74,6 +76,8 @@ export default function App() {
             <Route path="watchlist" element={<Watchlist />} />
             <Route path="settings" element={<Settings />} />
             <Route path="wallet" element={<Wallet />} />
+            <Route path="deposit" element={<Deposit />} />
+            <Route path="withdraw" element={<Withdraw />} />
             <Route path="admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>

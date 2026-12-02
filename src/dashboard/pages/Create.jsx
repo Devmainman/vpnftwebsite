@@ -173,7 +173,7 @@ export default function Create() {
             <div><dt>Marketplace fee on sale</dt><dd className="mono">0%</dd></div>
             <div className="co-total"><dt>Minting fee (paid now)</dt><dd className="mono">{fmt(fee, 4)} ETH</dd></div>
           </dl>
-          {cantAfford && <p className="err small" style={{ margin: 0 }}>Your balance ({fmt(user.balance, 4)} ETH) doesn’t cover the minting fee. <Link to="/dashboard/wallet" className="u-link">Deposit ETH</Link></p>}
+          {cantAfford && <p className="err small" style={{ margin: 0 }}>Your balance ({fmt(user.balance, 4)} ETH) doesn’t cover the minting fee. <Link to="/dashboard/deposit" className="u-link">Deposit ETH</Link></p>}
           <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy || cantAfford}>{busy ? <><span className="spinner dark" /> Publishing…</> : <><Bolt /> {fee > 0 ? `Mint & list · ${fmt(fee, 4)} ETH` : 'Create & list'}</>}</button>
         </aside>
       </form>

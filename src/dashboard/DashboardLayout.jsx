@@ -5,7 +5,7 @@ import { useToast } from '../shared/toast'
 import { fmt } from '../shared/util'
 import NFTArt from '../shared/NFTArt'
 import { Logo } from '../shared/ui'
-import { Grid, Search, Filter, Bolt, Plus, Clock, Heart, Share, Menu, Close, Wallet, Eth, Check } from '../shared/Icons'
+import { Grid, Search, Filter, Bolt, Plus, Minus, Clock, Heart, Share, Menu, Close, Wallet, Check } from '../shared/Icons'
 import { DashProvider } from './DashContext'
 import './dashboard.css'
 
@@ -16,11 +16,15 @@ const GROUPS = [
     ['/dashboard/rankings', 'Rankings', Filter],
     ['/dashboard/drops', 'Drops', Bolt],
   ]],
+  ['Funds', [
+    ['/dashboard/deposit', 'Deposit', Plus],
+    ['/dashboard/withdraw', 'Withdraw', Minus],
+    ['/dashboard/wallet', 'Transactions', Clock],
+  ]],
   ['Account', [
-    ['/dashboard/wallet', 'Wallet', Eth],
     ['/dashboard/collection', 'My collection', Wallet],
-    ['/dashboard/create', 'Create', Plus],
-    ['/dashboard/activity', 'Activity', Clock],
+    ['/dashboard/create', 'Create', Bolt],
+    ['/dashboard/activity', 'Activity', Filter],
     ['/dashboard/watchlist', 'Watchlist', Heart],
     ['/dashboard/settings', 'Settings', Share],
   ]],
@@ -39,7 +43,9 @@ const TITLES = [
   [/^\/dashboard\/activity/, 'Activity'],
   [/^\/dashboard\/watchlist/, 'Watchlist'],
   [/^\/dashboard\/settings/, 'Settings'],
-  [/^\/dashboard\/wallet/, 'Wallet'],
+  [/^\/dashboard\/wallet/, 'Transactions'],
+  [/^\/dashboard\/deposit/, 'Deposit'],
+  [/^\/dashboard\/withdraw/, 'Withdraw'],
   [/^\/dashboard\/admin/, 'Admin'],
 ]
 
@@ -91,7 +97,7 @@ export default function DashboardLayout() {
           <header className="dash-top">
             <button className="icon-btn dash-burger" aria-label="Open menu" onClick={() => setOpen(true)}><Menu /></button>
             <h1 className="dash-title">{title}</h1>
-            <Link to="/dashboard/wallet" className="dash-wallet" title="Wallet — deposit or withdraw">
+            <Link to="/dashboard/deposit" className="dash-wallet" title="Deposit funds">
               <span className="acct-dot" />
               <span className="mono">{fmt(user.balance, 4)} ETH</span>
               <span className="dash-wallet-add hide-sm">Deposit</span>

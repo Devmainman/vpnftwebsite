@@ -78,7 +78,7 @@ export default function CheckoutModal({ state, onClose }) {
             <div className="co-total"><dt>Total</dt><dd className="mono">{fmt(amount || 0, 4)} ETH</dd></div>
           </dl>
           <p className="tiny muted mono">Balance: {fmt(user?.balance ?? 0, 4)} ETH</p>
-          {broke && <p className="err small">Insufficient balance for this {isAuction ? 'bid' : 'purchase'}. <Link to="/dashboard/wallet" className="u-link" onClick={onClose}>Deposit ETH</Link></p>}
+          {broke && <p className="err small">Insufficient balance for this {isAuction ? 'bid' : 'purchase'}. <Link to="/dashboard/deposit" className="u-link" onClick={onClose}>Deposit ETH</Link></p>}
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="btn btn-primary btn-block btn-lg" disabled={stage === 'pending' || invalid || broke} onClick={confirm}>
             {stage === 'pending' ? <><span className="spinner dark" /> Processing…</> : isAuction ? 'Place bid' : 'Confirm purchase'}

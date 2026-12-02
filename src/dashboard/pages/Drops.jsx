@@ -107,7 +107,7 @@ export default function Drops() {
               <div className="mono" style={{ fontSize: 30, fontWeight: 600 }}>{fmt(total, 4)} <span className="accent">ETH</span></div>
             </div>
           </div>
-          {broke && left > 0 && <span className="err small">Insufficient balance ({fmt(user.balance, 4)} ETH). <Link to="/dashboard/wallet" className="u-link">Deposit ETH</Link></span>}
+          {broke && left > 0 && <span className="err small">Insufficient balance ({fmt(user.balance, 4)} ETH). <Link to="/dashboard/deposit" className="u-link">Deposit ETH</Link></span>}
           <button className="btn btn-primary btn-lg btn-block" onClick={mint} disabled={busy || left <= 0 || broke || soldOut}>
             {busy ? <><span className="spinner dark" /> Minting…</> : soldOut ? 'Sold out' : left <= 0 ? 'Account limit reached' : <><Bolt /> Mint {qty}</>}
           </button>

@@ -36,7 +36,7 @@ export default function Overview() {
           <div className="stat"><span className="label">Portfolio value</span><strong>{d ? fmt(d.portfolioValue, 3) : '—'} <small>ETH</small></strong></div>
           <div className="stat"><span className="label">Items owned</span><strong>{d ? d.itemsOwned : '—'}</strong></div>
           <div className="stat"><span className="label">Total spent</span><strong>{d ? fmt(d.spent, 3) : '—'} <small>ETH</small></strong></div>
-          <div className="stat"><span className="label">Balance · <Link to="/dashboard/wallet" className="u-link">Deposit</Link></span><strong>{fmt(user.balance, 3)} <small>ETH</small></strong></div>
+          <div className="stat"><span className="label">Balance · <Link to="/dashboard/deposit" className="u-link">Deposit</Link></span><strong>{fmt(user.balance, 3)} <small>ETH</small></strong></div>
         </section>
       )}
 
